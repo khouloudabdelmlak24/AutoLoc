@@ -1,0 +1,11 @@
+<h1>AutoLoc - Liste des véhicules</h1>
+
+@if (erreur()) {
+  <p>{{ erreur() }}</p>
+}
+
+<ul>
+  @for (v of vehicules(); track $index) {
+    <li>{{ v.marque }} - {{ v.categorie }} - {{ v.statut }}</li>
+  }
+</ul>

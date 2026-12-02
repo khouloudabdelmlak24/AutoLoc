@@ -51,6 +51,10 @@ public class AgenceServiceImpl implements IAgenceService {
     public List<Agence> getAll() {
         return agenceRepository.findAll();
     }
+    @Override
+    public List<Agence> getByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
 
     @Override
     @Transactional

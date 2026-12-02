@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.services;
 
+import tn.esprit.autoloc.entities.Enums.CategorieVehicule;
+import tn.esprit.autoloc.entities.Enums.StatutVehicule;
+
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -9,6 +12,7 @@ import tn.esprit.autoloc.entities.Equipement;
 import tn.esprit.autoloc.entities.Vehicule;
 import tn.esprit.autoloc.repositories.EquipementRepository;
 import tn.esprit.autoloc.repositories.VehiculeRepository;
+
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -88,6 +92,19 @@ public class VehiculeServiceImpl implements IVehiculeService {
         equipement.getVehicules().remove(vehicule);
 
         return vehiculeRepository.save(vehicule);
+    }
+
+    @Override
+    public List<Vehicule> getByMarque(String marque){
+       return vehiculeRepository.findByMarque(marque);
+    }
+    @Override
+    public List<Vehicule> getByCategorie(CategorieVehicule categorie){
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+    @Override
+    public List<Vehicule> getByStatut(StatutVehicule statut) {
+        return vehiculeRepository.findByStatut(statut);
     }
 
     // Question 1 : démarre 5 s après le lancement, puis toutes les 60 s

@@ -1,0 +1,51 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: autoloc-db
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: autoloc
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+    networks:
+      - autoloc-net
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build: .
+    image: autoloc-backend:1.0
+    container_name: autoloc-backend
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/autoloc?createDatabaseIfNotExist=true
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+    ports:
+      - "8083:8086"
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - autoloc-net
+
+  frontend:
+    build: ./frontend
+    image: autoloc-frontend:1.0
+    container_name: autoloc-frontend
+    ports:
+      - "4201:80"
+    depends_on:
+      - backend
+    networks:
+      - autoloc-net
+
+networks:
+  autoloc-net:
+
+volumes:
+  mysql-data:
