@@ -10,4 +10,7 @@ public interface IClientService {
     void supprimer(Long id);
     Client getById(Long id);
     List<Client> getAll();
+
+    // TP JPQL
+    List<Object[]> countReservationsByClient();
 }

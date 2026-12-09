@@ -51,10 +51,6 @@ public class AgenceServiceImpl implements IAgenceService {
     public List<Agence> getAll() {
         return agenceRepository.findAll();
     }
-    @Override
-    public List<Agence> getByVille(String ville) {
-        return agenceRepository.findByVille(ville);
-    }
 
     @Override
     @Transactional
@@ -71,7 +67,28 @@ public class AgenceServiceImpl implements IAgenceService {
         return agenceSauvegardee;
     }
 
-    // Question 2 : 2 minutes après la FIN de chaque exécution
+    // ---------- TP Keyword : méthodes dérivées ----------
+
+    @Override
+    public List<Agence> getByVille(String ville) {
+        return agenceRepository.findByVille(ville);
+    }
+
+    @Override
+    public List<Agence> getByNomSeTerminantPar(String suffixe) {
+        return agenceRepository.findByNomEndingWith(suffixe);
+    }
+
+    // ---------- TP JPQL ----------
+
+    @Override
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceRepository.countVehiculesByAgence();
+    }
+
+    // ---------- Tâche planifiée ----------
+
+    // 2 minutes après la FIN de chaque exécution
     @Scheduled(fixedDelay = 2, timeUnit = TimeUnit.MINUTES)
     public void suivreNombreAgences() {
         List<Agence> agences = agenceRepository.findAll();

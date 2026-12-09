@@ -43,4 +43,23 @@ public class AgenceController {
     public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
         return agenceService.ajouterAgenceEtAffecterVehicules(agence);
     }
+
+    // ---------- TP Keyword ----------
+
+    @GetMapping("/ville/{ville}")
+    public List<Agence> getByVille(@PathVariable String ville) {
+        return agenceService.getByVille(ville);
+    }
+
+    @GetMapping("/nom-termine/{suffixe}")
+    public List<Agence> getByNomSeTerminantPar(@PathVariable String suffixe) {
+        return agenceService.getByNomSeTerminantPar(suffixe);
+    }
+
+    // ---------- TP JPQL ----------
+
+    @GetMapping("/nombre-vehicules")
+    public List<Object[]> countVehiculesByAgence() {
+        return agenceService.countVehiculesByAgence();
+    }
 }

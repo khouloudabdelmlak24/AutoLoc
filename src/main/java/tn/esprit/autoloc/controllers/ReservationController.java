@@ -1,17 +1,20 @@
 package tn.esprit.autoloc.controllers;
-import lombok.AllArgsConstructor;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Reservation;
 import tn.esprit.autoloc.services.IReservationService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/reservations")
-@AllArgsConstructor
 public class ReservationController {
 
-    private final  IReservationService reservationService;
+    @Autowired
+    private IReservationService reservationService;
 
     @PostMapping
     public Reservation ajouter(@RequestBody Reservation reservation) {
@@ -36,5 +39,24 @@ public class ReservationController {
     @DeleteMapping("/{id}")
     public void supprimer(@PathVariable Long id) {
         reservationService.supprimer(id);
+    }
+
+    // ---------- TP Keyword (format de la date : 2026-12-01) ----------
+
+    @GetMapping("/debut-apres/{date}")
+    public List<Reservation> getByDateDebutApres(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getByDateDebutApres(date);
+    }
+
+    @GetMapping("/fin-avant/{date}")
+    public List<Reservation> getByDateFinAvant(@PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return reservationService.getByDateFinAvant(date);
+    }
+
+    // ---------- TP JPQL ----------
+
+    @GetMapping("/client/{idClient}")
+    public List<Reservation> getReservationsByClient(@PathVariable Long idClient) {
+        return reservationService.getReservationsByClient(idClient);
     }
 }

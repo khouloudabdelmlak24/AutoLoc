@@ -37,4 +37,11 @@ public class ClientServiceImpl implements IClientService {
     public List<Client> getAll() {
         return clientRepository.findAll();
     }
+
+    // ---------- TP JPQL ----------
+
+    @Override
+    public List<Object[]> countReservationsByClient() {
+        return clientRepository.countReservationsByClient();
+    }
 }

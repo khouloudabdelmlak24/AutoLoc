@@ -4,6 +4,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.entities.Maintenance;
 import tn.esprit.autoloc.repositories.MaintenanceRepository;
+
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -35,5 +37,12 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public List<Maintenance> getAll() {
         return maintenanceRepository.findAll();
+    }
+
+    // ---------- TP Keyword : intervalle de dates ----------
+
+    @Override
+    public List<Maintenance> getByDateFinEntre(LocalDate debut, LocalDate fin) {
+        return maintenanceRepository.findByDateFinBetween(debut, fin);
     }
 }

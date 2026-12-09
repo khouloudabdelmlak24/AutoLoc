@@ -1,19 +1,18 @@
 package tn.esprit.autoloc.services;
 
-import tn.esprit.autoloc.entities.Enums.CategorieVehicule;
-import tn.esprit.autoloc.entities.Enums.StatutVehicule;
-
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.entities.Enums.CategorieVehicule;
+import tn.esprit.autoloc.entities.Enums.StatutVehicule;
 import tn.esprit.autoloc.entities.Equipement;
 import tn.esprit.autoloc.entities.Vehicule;
 import tn.esprit.autoloc.repositories.EquipementRepository;
 import tn.esprit.autoloc.repositories.VehiculeRepository;
 
-
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -94,20 +93,83 @@ public class VehiculeServiceImpl implements IVehiculeService {
         return vehiculeRepository.save(vehicule);
     }
 
+    // ---------- TP Keyword : méthodes dérivées ----------
+
     @Override
-    public List<Vehicule> getByMarque(String marque){
-       return vehiculeRepository.findByMarque(marque);
-    }
-    @Override
-    public List<Vehicule> getByCategorie(CategorieVehicule categorie){
-        return vehiculeRepository.findByCategorie(categorie);
-    }
-    @Override
-    public List<Vehicule> getByStatut(StatutVehicule statut) {
-        return vehiculeRepository.findByStatut(statut);
+    public List<Vehicule> getByMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
     }
 
-    // Question 1 : démarre 5 s après le lancement, puis toutes les 60 s
+    @Override
+    public List<Vehicule> getByCategorie(CategorieVehicule categorie) {
+        return vehiculeRepository.findByCategorie(categorie);
+    }
+
+    @Override
+    public List<Vehicule> getDisponibles() {
+        return vehiculeRepository.findByStatut(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getByMarqueContenant(String texte) {
+        return vehiculeRepository.findByMarqueContaining(texte);
+    }
+
+    @Override
+    public List<Vehicule> getByModeleCommencantPar(String prefixe) {
+        return vehiculeRepository.findByModeleStartingWith(prefixe);
+    }
+
+    @Override
+    public List<Vehicule> getByTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getByTarifInferieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierLessThan(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getByTarifSuperieurOuEgalA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThanEqual(tarif);
+    }
+
+    @Override
+    public List<Vehicule> getByMarqueDisponibles(String marque) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getSuvOuBerline() {
+        return vehiculeRepository.findByCategorieOrCategorie(CategorieVehicule.SUV, CategorieVehicule.BERLINE);
+    }
+
+    @Override
+    public List<Vehicule> getByMarqueEtTarifInferieurA(String marque, BigDecimal tarif) {
+        return vehiculeRepository.findByMarqueAndTarifJournalierLessThan(marque, tarif);
+    }
+
+    @Override
+    public List<Vehicule> getDisponiblesTriesParTarifCroissant() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    @Override
+    public List<Vehicule> getTousTriesParTarifDecroissant() {
+        return vehiculeRepository.findAllByOrderByTarifJournalierDesc();
+    }
+
+    // ---------- TP JPQL ----------
+
+    @Override
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
+
+    // ---------- Tâches planifiées ----------
+
+    // Démarre 5 s après le lancement, puis toutes les 60 s
     @Scheduled(initialDelay = 5, fixedRate = 60, timeUnit = TimeUnit.SECONDS)
     public void actualiserEtatVehicules() {
         List<Vehicule> vehicules = vehiculeRepository.findAll();
@@ -115,7 +177,7 @@ public class VehiculeServiceImpl implements IVehiculeService {
         log.info("Date et heure de l'actualisation : {}", LocalDateTime.now().format(FORMAT));
     }
 
-    // Question 3 : tous les lundis à 09h00 (sec min heure jour-du-mois mois jour-de-semaine)
+    // Tous les lundis à 09h00 (sec min heure jour-du-mois mois jour-de-semaine)
     @Scheduled(cron = "0 0 9 ? * MON")
     public void genererRapportVehicules() {
         List<Vehicule> vehicules = vehiculeRepository.findAll();

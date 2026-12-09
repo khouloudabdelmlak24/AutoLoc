@@ -1,11 +1,66 @@
-<h1>AutoLoc - Liste des véhicules</h1>
+<header class="entete">
+  <h1>AutoLoc</h1>
+  <p>Gestion de la flotte de véhicules</p>
+</header>
 
-@if (erreur()) {
-  <p>{{ erreur() }}</p>
-}
-
-<ul>
-  @for (v of vehicules(); track $index) {
-    <li>{{ v.marque }} - {{ v.categorie }} - {{ v.statut }}</li>
+<main class="contenu">
+  @if (message()) {
+    <p class="alerte ok">{{ message() }}</p>
   }
-</ul>
+  @if (erreur()) {
+    <p class="alerte ko">{{ erreur() }}</p>
+  }
+
+  <section class="carte">
+    <h2>Ajouter un véhicule</h2>
+    <form class="formulaire" (submit)="ajouter($event)">
+      <input name="marque" placeholder="Marque" required />
+      <input name="modele" placeholder="Modèle" required />
+      <input name="immatriculation" placeholder="Immatriculation" required />
+      <input name="tarifJournalier" type="number" min="0" step="0.01" placeholder="Tarif par jour" />
+      <select name="categorie" required>
+        @for (c of categories; track c) {
+          <option [value]="c">{{ c }}</option>
+        }
+      </select>
+      <select name="statut" required>
+        @for (s of statuts; track s) {
+          <option [value]="s">{{ s }}</option>
+        }
+      </select>
+      <button type="submit">Ajouter</button>
+    </form>
+  </section>
+
+  <section class="carte">
+    <h2>Liste des véhicules ({{ vehicules().length }})</h2>
+    @if (vehicules().length === 0) {
+      <p class="vide">Aucun véhicule pour le moment.</p>
+    } @else {
+      <table>
+        <thead>
+          <tr>
+            <th>Marque</th>
+            <th>Modèle</th>
+            <th>Immatriculation</th>
+            <th>Catégorie</th>
+            <th>Statut</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (v of vehicules(); track v.idVehicule) {
+            <tr>
+              <td>{{ v.marque }}</td>
+              <td>{{ v.modele }}</td>
+              <td>{{ v.immatriculation }}</td>
+              <td>{{ v.categorie }}</td>
+              <td><span class="badge s-{{ v.statut }}">{{ v.statut }}</span></td>
+              <td><button class="supprimer" (click)="supprimer(v.idVehicule)">Supprimer</button></td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</main>

@@ -1,17 +1,18 @@
 package tn.esprit.autoloc.controllers;
 
-import lombok.AllArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Client;
 import tn.esprit.autoloc.services.IClientService;
+
 import java.util.List;
 
 @RestController
 @RequestMapping("/api/clients")
-@AllArgsConstructor
 public class ClientController {
 
-    private  final IClientService clientService;
+    @Autowired
+    private IClientService clientService;
 
     @PostMapping
     public Client ajouter(@RequestBody Client client) {
@@ -36,5 +37,12 @@ public class ClientController {
     @DeleteMapping("/{id}")
     public void supprimer(@PathVariable Long id) {
         clientService.supprimer(id);
+    }
+
+    // ---------- TP JPQL ----------
+
+    @GetMapping("/nombre-reservations")
+    public List<Object[]> countReservationsByClient() {
+        return clientService.countReservationsByClient();
     }
 }
