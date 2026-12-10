@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.controllers;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Reservation;
@@ -13,8 +12,11 @@ import java.util.List;
 @RequestMapping("/api/reservations")
 public class ReservationController {
 
-    @Autowired
-    private IReservationService reservationService;
+    private final IReservationService reservationService;
+
+    public ReservationController(IReservationService reservationService) {
+        this.reservationService = reservationService;
+    }
 
     @PostMapping
     public Reservation ajouter(@RequestBody Reservation reservation) {

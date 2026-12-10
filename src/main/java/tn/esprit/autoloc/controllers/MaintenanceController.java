@@ -1,6 +1,5 @@
 package tn.esprit.autoloc.controllers;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Maintenance;
@@ -13,8 +12,11 @@ import java.util.List;
 @RequestMapping("/api/maintenances")
 public class MaintenanceController {
 
-    @Autowired
-    private IMaintenanceService maintenanceService;
+    private final IMaintenanceService maintenanceService;
+
+    public MaintenanceController(IMaintenanceService maintenanceService) {
+        this.maintenanceService = maintenanceService;
+    }
 
     @PostMapping
     public Maintenance ajouter(@RequestBody Maintenance maintenance) {
