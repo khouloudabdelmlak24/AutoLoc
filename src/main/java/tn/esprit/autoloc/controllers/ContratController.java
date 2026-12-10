@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.ContratRequest;
+
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
@@ -16,8 +19,8 @@ public class ContratController {
     private final  IContratService contratService;
 
     @PostMapping
-    public Contrat ajouter(@RequestBody Contrat contrat) {
-        return contratService.ajouter(contrat);
+    public Contrat ajouter(@RequestBody ContratRequest contrat) {
+        return contratService.ajouter(DtoMapper.toContrat(contrat, false));
     }
 
     @GetMapping
@@ -31,8 +34,8 @@ public class ContratController {
     }
 
     @PutMapping
-    public Contrat modifier(@RequestBody Contrat contrat) {
-        return contratService.modifier(contrat);
+    public Contrat modifier(@RequestBody ContratRequest contrat) {
+        return contratService.modifier(DtoMapper.toContrat(contrat, true));
     }
 
     @DeleteMapping("/{id}")

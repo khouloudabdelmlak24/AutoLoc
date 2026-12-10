@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.MaintenanceRequest;
+
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Maintenance;
@@ -19,8 +22,8 @@ public class MaintenanceController {
     }
 
     @PostMapping
-    public Maintenance ajouter(@RequestBody Maintenance maintenance) {
-        return maintenanceService.ajouter(maintenance);
+    public Maintenance ajouter(@RequestBody MaintenanceRequest maintenance) {
+        return maintenanceService.ajouter(DtoMapper.toMaintenance(maintenance, false));
     }
 
     @GetMapping
@@ -34,8 +37,8 @@ public class MaintenanceController {
     }
 
     @PutMapping
-    public Maintenance modifier(@RequestBody Maintenance maintenance) {
-        return maintenanceService.modifier(maintenance);
+    public Maintenance modifier(@RequestBody MaintenanceRequest maintenance) {
+        return maintenanceService.modifier(DtoMapper.toMaintenance(maintenance, true));
     }
 
     @DeleteMapping("/{id}")

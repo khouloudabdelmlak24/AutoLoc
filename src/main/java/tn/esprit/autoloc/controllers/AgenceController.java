@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.AgenceRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Agence;
@@ -15,8 +18,8 @@ public class AgenceController {
     private IAgenceService agenceService;
 
     @PostMapping
-    public Agence ajouter(@RequestBody Agence agence) {
-        return agenceService.ajouter(agence);
+    public Agence ajouter(@RequestBody AgenceRequest agence) {
+        return agenceService.ajouter(DtoMapper.toAgence(agence, false));
     }
 
     @GetMapping
@@ -30,8 +33,8 @@ public class AgenceController {
     }
 
     @PutMapping
-    public Agence modifier(@RequestBody Agence agence) {
-        return agenceService.modifier(agence);
+    public Agence modifier(@RequestBody AgenceRequest agence) {
+        return agenceService.modifier(DtoMapper.toAgence(agence, true));
     }
 
     @DeleteMapping("/{id}")
@@ -40,8 +43,8 @@ public class AgenceController {
     }
 
     @PostMapping("/avec-vehicules")
-    public Agence ajouterAgenceEtAffecterVehicules(@RequestBody Agence agence) {
-        return agenceService.ajouterAgenceEtAffecterVehicules(agence);
+    public Agence ajouterAgenceEtAffecterVehicules(@RequestBody AgenceRequest agence) {
+        return agenceService.ajouterAgenceEtAffecterVehicules(DtoMapper.toAgence(agence, false));
     }
 
     // ---------- TP Keyword ----------

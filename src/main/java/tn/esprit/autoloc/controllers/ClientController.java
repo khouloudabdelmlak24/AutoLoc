@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.ClientRequest;
+
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Client;
 import tn.esprit.autoloc.services.IClientService;
@@ -17,8 +20,8 @@ public class ClientController {
     }
 
     @PostMapping
-    public Client ajouter(@RequestBody Client client) {
-        return clientService.ajouter(client);
+    public Client ajouter(@RequestBody ClientRequest client) {
+        return clientService.ajouter(DtoMapper.toClient(client, false));
     }
 
     @GetMapping
@@ -32,8 +35,8 @@ public class ClientController {
     }
 
     @PutMapping
-    public Client modifier(@RequestBody Client client) {
-        return clientService.modifier(client);
+    public Client modifier(@RequestBody ClientRequest client) {
+        return clientService.modifier(DtoMapper.toClient(client, true));
     }
 
     @DeleteMapping("/{id}")

@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.ReservationRequest;
+
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Reservation;
@@ -19,8 +22,8 @@ public class ReservationController {
     }
 
     @PostMapping
-    public Reservation ajouter(@RequestBody Reservation reservation) {
-        return reservationService.ajouter(reservation);
+    public Reservation ajouter(@RequestBody ReservationRequest reservation) {
+        return reservationService.ajouter(DtoMapper.toReservation(reservation, false));
     }
 
     @GetMapping
@@ -34,8 +37,8 @@ public class ReservationController {
     }
 
     @PutMapping
-    public Reservation modifier(@RequestBody Reservation reservation) {
-        return reservationService.modifier(reservation);
+    public Reservation modifier(@RequestBody ReservationRequest reservation) {
+        return reservationService.modifier(DtoMapper.toReservation(reservation, true));
     }
 
     @DeleteMapping("/{id}")

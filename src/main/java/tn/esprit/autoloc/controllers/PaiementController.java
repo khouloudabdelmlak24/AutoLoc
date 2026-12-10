@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.PaiementRequest;
+
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Paiement;
@@ -14,8 +17,8 @@ public class PaiementController {
     private final  IPaiementService paiementService;
 
     @PostMapping
-    public Paiement ajouter(@RequestBody Paiement paiement) {
-        return paiementService.ajouter(paiement);
+    public Paiement ajouter(@RequestBody PaiementRequest paiement) {
+        return paiementService.ajouter(DtoMapper.toPaiement(paiement, false));
     }
 
     @GetMapping
@@ -29,8 +32,8 @@ public class PaiementController {
     }
 
     @PutMapping
-    public Paiement modifier(@RequestBody Paiement paiement) {
-        return paiementService.modifier(paiement);
+    public Paiement modifier(@RequestBody PaiementRequest paiement) {
+        return paiementService.modifier(DtoMapper.toPaiement(paiement, true));
     }
 
     @DeleteMapping("/{id}")

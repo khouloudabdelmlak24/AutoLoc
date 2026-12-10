@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.EmployeRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Employe;
@@ -15,8 +18,8 @@ public class EmployeController {
     private IEmployeService employeService;
 
     @PostMapping
-    public Employe ajouter(@RequestBody Employe employe) {
-        return employeService.ajouter(employe);
+    public Employe ajouter(@RequestBody EmployeRequest employe) {
+        return employeService.ajouter(DtoMapper.toEmploye(employe, false));
     }
 
     @GetMapping
@@ -30,8 +33,8 @@ public class EmployeController {
     }
 
     @PutMapping
-    public Employe modifier(@RequestBody Employe employe) {
-        return employeService.modifier(employe);
+    public Employe modifier(@RequestBody EmployeRequest employe) {
+        return employeService.modifier(DtoMapper.toEmploye(employe, true));
     }
 
     @DeleteMapping("/{id}")

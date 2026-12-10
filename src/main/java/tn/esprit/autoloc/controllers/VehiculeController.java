@@ -1,5 +1,8 @@
 package tn.esprit.autoloc.controllers;
 
+import tn.esprit.autoloc.request.DtoMapper;
+import tn.esprit.autoloc.request.VehiculeRequest;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Enums.CategorieVehicule;
@@ -17,8 +20,8 @@ public class VehiculeController {
     private IVehiculeService vehiculeService;
 
     @PostMapping
-    public Vehicule ajouter(@RequestBody Vehicule vehicule) {
-        return vehiculeService.ajouter(vehicule);
+    public Vehicule ajouter(@RequestBody VehiculeRequest vehicule) {
+        return vehiculeService.ajouter(DtoMapper.toVehicule(vehicule, false));
     }
 
     @GetMapping
@@ -32,8 +35,8 @@ public class VehiculeController {
     }
 
     @PutMapping
-    public Vehicule modifier(@RequestBody Vehicule vehicule) {
-        return vehiculeService.modifier(vehicule);
+    public Vehicule modifier(@RequestBody VehiculeRequest vehicule) {
+        return vehiculeService.modifier(DtoMapper.toVehicule(vehicule, true));
     }
 
     @DeleteMapping("/{id}")
