@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.services;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.entities.Reservation;
 import tn.esprit.autoloc.repositories.ReservationRepository;
@@ -9,10 +9,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ReservationServiceImpl implements IReservationService {
 
-    @Autowired
-    private ReservationRepository reservationRepository;
+    private final ReservationRepository reservationRepository;
 
     @Override
     public Reservation ajouter(Reservation reservation) {

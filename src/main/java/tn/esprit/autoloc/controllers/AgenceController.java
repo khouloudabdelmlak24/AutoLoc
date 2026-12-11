@@ -3,7 +3,7 @@ package tn.esprit.autoloc.controllers;
 import tn.esprit.autoloc.request.DtoMapper;
 import tn.esprit.autoloc.request.AgenceRequest;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Agence;
 import tn.esprit.autoloc.services.IAgenceService;
@@ -12,10 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/agences")
+@RequiredArgsConstructor
 public class AgenceController {
 
-    @Autowired
-    private IAgenceService agenceService;
+    private final IAgenceService agenceService;
 
     @PostMapping
     public Agence ajouter(@RequestBody AgenceRequest agence) {

@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.services;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.entities.Agence;
@@ -11,13 +11,12 @@ import tn.esprit.autoloc.repositories.EmployeRepository;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class EmployeServiceImpl implements IEmployeService {
 
-    @Autowired
-    private EmployeRepository employeRepository;
+    private final EmployeRepository employeRepository;
 
-    @Autowired
-    private AgenceRepository agenceRepository;
+    private final AgenceRepository agenceRepository;
 
     @Override
     public Employe ajouter(Employe employe) {

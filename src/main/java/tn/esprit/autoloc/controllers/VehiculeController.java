@@ -3,7 +3,7 @@ package tn.esprit.autoloc.controllers;
 import tn.esprit.autoloc.request.DtoMapper;
 import tn.esprit.autoloc.request.VehiculeRequest;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Enums.CategorieVehicule;
 import tn.esprit.autoloc.entities.Vehicule;
@@ -14,10 +14,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/vehicules")
+@RequiredArgsConstructor
 public class VehiculeController {
 
-    @Autowired
-    private IVehiculeService vehiculeService;
+    private final IVehiculeService vehiculeService;
 
     @PostMapping
     public Vehicule ajouter(@RequestBody VehiculeRequest vehicule) {

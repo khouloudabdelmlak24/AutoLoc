@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.services;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.entities.Client;
 import tn.esprit.autoloc.repositories.ClientRepository;
@@ -8,10 +8,10 @@ import tn.esprit.autoloc.repositories.ClientRepository;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class ClientServiceImpl implements IClientService {
 
-    @Autowired
-    private ClientRepository clientRepository;
+    private final ClientRepository clientRepository;
 
     @Override
     public Client ajouter(Client client) {

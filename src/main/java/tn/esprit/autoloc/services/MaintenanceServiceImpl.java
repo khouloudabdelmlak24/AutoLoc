@@ -1,6 +1,6 @@
 package tn.esprit.autoloc.services;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import tn.esprit.autoloc.entities.Maintenance;
 import tn.esprit.autoloc.repositories.MaintenanceRepository;
@@ -9,10 +9,10 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class MaintenanceServiceImpl implements IMaintenanceService {
 
-    @Autowired
-    private MaintenanceRepository maintenanceRepository;
+    private final MaintenanceRepository maintenanceRepository;
 
     @Override
     public Maintenance ajouter(Maintenance maintenance) {

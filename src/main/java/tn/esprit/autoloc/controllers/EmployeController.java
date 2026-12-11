@@ -3,7 +3,7 @@ package tn.esprit.autoloc.controllers;
 import tn.esprit.autoloc.request.DtoMapper;
 import tn.esprit.autoloc.request.EmployeRequest;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.autoloc.entities.Employe;
 import tn.esprit.autoloc.services.IEmployeService;
@@ -12,10 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/employes")
+@RequiredArgsConstructor
 public class EmployeController {
 
-    @Autowired
-    private IEmployeService employeService;
+    private final IEmployeService employeService;
 
     @PostMapping
     public Employe ajouter(@RequestBody EmployeRequest employe) {
